@@ -1,0 +1,14 @@
+<h2>Input: Products</h2>
+
+<div>
+    <!-- {{produitTest | json}} -->
+
+    <app-product-card [produit]="produitTest" infoSupplementaire="Produit fictif pour apprendre le input"/>
+
+    <hr>
+
+    @for (productItem of productsList; track productItem.id) {
+        <!-- @if($even) { <p>Ligne impaire</p> } @else  { <p>Ligne paire</p> } -->
+        <app-product-card [produit]="productItem" />
+    }
+</div>

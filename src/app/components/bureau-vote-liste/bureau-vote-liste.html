@@ -1,0 +1,27 @@
+<h2>Exemple output() Communication Enfant -> Parent</h2>
+
+<!--
+  COMMENT ÇA MARCHE ?
+  ====================
+  1. L'ENFANT déclare un output :   aVote = output<string>();
+  2. L'enfant émet un événement :    this.aVote.emit('pour');
+  3. Le PARENT écoute l'événement :  (aVote)="onVoteRecu($event)"
+  4. $event contient la valeur émise par l'enfant ('pour', 'contre'...)
+
+  C'est l'inverse de @Input :
+    @Input  = Parent → Enfant  (le parent ENVOIE des données)
+    output  = Enfant → Parent  (l'enfant REMONTE un événement)
+-->
+
+<!-- Le parent écoute l'événement (aVote) émis par l'enfant -->
+
+<app-bureau-vote (aVote)="onVoteRecu($event)"/>
+<app-bureau-vote (aVote)="onVoteRecu($event)"/>
+<app-bureau-vote/>
+
+<table>
+    <tr> <td>Pour</td> <td><b>{{pour}}</b></td> </tr>
+    <tr> <td>Contre</td> <td><b>{{contre}}</b></td> </tr>
+    <tr> <td>Abstention</td> <td><b>{{abstention}}</b></td> </tr>
+    <tr> <td>Total</td> <td><b>{{pour + contre + abstention}}</b></td> </tr>
+ </table>
