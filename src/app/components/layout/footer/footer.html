@@ -1,1 +1,10 @@
-<div>footer works!</div>
+<footer [style.background-color]="preferences.couleurPreferee()">
+    <p>&copy; OrléAngular</p>
+    <label for="couleur">Choisir une couleur préférée: </label>
+    <select name="couleur" [(ngModel)]="preferences.couleurPreferee">
+        @for (couleurItem of (preferences.CSS_COLOR_NAMES | keyvalue); track couleurItem) {
+            <option [value]="couleurItem.value">{{couleurItem.key}}</option>
+        }
+    </select>
+
+</footer>

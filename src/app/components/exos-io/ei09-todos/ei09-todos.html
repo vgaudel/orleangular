@@ -3,7 +3,7 @@
 <p>Taches restantes : <strong>{{ taches().length }}</strong></p>
 
 @for (t of taches(); track t) {
-  <div>
+  <div class="exo">
     <app-ei09-tache [tache]="t" (supprime)="onSupprime($event)" />
   </div>
 }

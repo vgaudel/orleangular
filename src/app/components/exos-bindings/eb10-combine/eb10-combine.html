@@ -1,6 +1,6 @@
 <h3>3B10 - Combo total : panier filtrable</h3>
 
-<div class="filtres">
+<div class="filtres exo">
     <button [class.actif]="filtre ==='tous'" (click)="setFiltre('tous')" >Tous</button>
     <button [class.actif]="filtre ==='fruit'" (click)="setFiltre('fruit')">Fruits</button>
     <button [class.actif]="filtre ==='legume'" (click)="setFiltre('legume')">Légumes</button>
@@ -14,7 +14,7 @@ Cacher les ruptures de stock
 
 
 
-<div class="grille">
+<div class="grille exo">
 
     @for (articleItem of articleFiltres; track articleItem.id){
 

@@ -12,15 +12,15 @@
 
 @switch (role) {
     @case ('admin') {
-        <div class="bandeau admin">Acces total — vous pouvez tout faire.</div>
+        <div class="bandeau admin exo">Acces total — vous pouvez tout faire.</div>
     }
     @case ('user') {
-        <div class="bandeau user">Acces limite — fonctions standards.</div>
+        <div class="bandeau user exo">Acces limite — fonctions standards.</div>
     }
     @case ('guest') {
-        <div class="bandeau guest">Lecture seule.</div>
+        <div class="bandeau guest exo">Lecture seule.</div>
     }
     @default {
-        <div class="bandeau inconnu">Role inconnu.</div>
+        <div class="bandeau inconnu exo">Role inconnu.</div>
     }
 }

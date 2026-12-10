@@ -1,6 +1,6 @@
 <h2> Exercices — Signals & Computed Signals en Angular </h2>
 
-<select [(ngModel)]="selectedSousComposant">
+<select [(ngModel)]="selectedSousComposant" (change)="goToExercise()">
     @for(scItem of sousComposants ; track $index){
         <option>{{scItem}}</option>
     }
@@ -8,38 +8,7 @@
 
 {{selectedSousComposant}}
 
-@switch(selectedSousComposant){
-    @case("ex01-compteur"){
-        <app-ex01-compteur/>
-    }
-    @case("ex02-signal-texte"){
-        <app-ex02-signal-texte/>
-    }
-    @case("ex03-surface"){
-        <app-ex03-surface/>
-    }
-    @case("ex04-toggle"){
-        <app-ex04-toggle/>
-    }
-    @case("ex05-notes"){
-        <app-ex05-notes/>
-    }
-    @case("ex06-todo"){
-        <app-ex06-todo/>
-    }
-    @case("ex07-computed-chaine"){
-        <app-ex07-computed-chaine/>
-    }
-    @case("ex08-effect"){
-        <app-ex08-effect/>
-    }
-    @case("ex09-panier"){
-        <app-ex09-panier/>
-    }
-    @case("ex10-filtre"){
-        <app-ex10-filtre/>
-    }
-    @default {
-        <p>Aucun composant sélectionné</p>
-    }
-}
+
+<section class="exercice">
+    <router-outlet/>
+</section>

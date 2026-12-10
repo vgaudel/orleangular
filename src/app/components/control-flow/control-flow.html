@@ -1,6 +1,6 @@
 <h2>Démonstration du Control Flow Angular</h2>
 
-<div>
+<div class="exo">
     <h3>1. &#64;if &#64;else &#64;else if</h3>
     
     <button (click)="toggleLogin()">{{isLoggedIn?'Se déconnecter':'Se connecter'}}</button>
@@ -22,7 +22,7 @@
     }
 </div>
 
-<div>
+<div class="exo">
     <h3>2. &#64;for avec track et &#64;empty</h3>
     <p>Liste de fruits:</p>
     <ul>
@@ -48,7 +48,7 @@
     </ul>
 </div>
 
-<div>
+<div class="exo">
     <h3>3. &#64;switch / &#64;case / &#64;default </h3>
 
     <button (click)="changeStatus('loading')">Loading</button>
@@ -70,7 +70,7 @@
     }
 </div>
 
-<div>
+<div class="exo">
     <h3>4. &#64;let (variable de template)</h3>
     @let fullname = firstname + ' ' + lastname;
     <p>Nom complet : {{fullname}}</p>

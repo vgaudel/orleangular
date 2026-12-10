@@ -1,7 +1,5 @@
 <app-header/>
 
-<h1>Bienvenue sur {{title() | titlecase}}</h1>
-
 <!-- <app-text-interpolation/> -->
 <!-- <app-bindings/> -->
 <!-- <app-control-flow/> -->
@@ -11,8 +9,10 @@
 <!-- <app-product-list/> -->
 <!-- <app-bureau-vote-liste/> -->
 <!-- <app-exos-io/> -->
-<router-outlet/>
-
+<section class="content">
+    <h1>Bienvenue sur {{title() | titlecase}}</h1>
+    <router-outlet />
+</section>
 
 <app-footer/>
 

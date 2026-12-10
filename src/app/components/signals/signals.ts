@@ -178,7 +178,7 @@ export class Signals {
       const timer = setTimeout(
         () => console.log(`Compteur stabilisé depuis 1 sec à ${valeur}`),
         1000
-      )
+      );
 
       onCleanup(() => clearTimeout(timer));
     });

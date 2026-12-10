@@ -1,1 +1,8 @@
-<p>header works!</p>
+<header [style.--couleur-ombre]="preferences.couleurPreferee()">
+    <img src="/beard.svg" alt="logo" width="30px">
+
+    @for (routeItem of routes; track routeItem.path) {
+        <a [routerLink]="routeItem.path">{{routeItem.title}}</a>
+    }
+    
+</header>
