@@ -20,11 +20,16 @@ import { Ex08Effect } from './components/exos-signals/ex08-effect/ex08-effect';
 import { Ex09Panier } from './components/exos-signals/ex09-panier/ex09-panier';
 import { Ex10Filtre } from './components/exos-signals/ex10-filtre/ex10-filtre';
 import { Pipes } from './components/pipes/pipes';
+import { ProductReactiveForm } from './components/product-reactive-form/product-reactive-form';
+import { ProductTable } from './components/product-table/product-table';
+import { Login } from './components/login/login';
+import { authGuard } from './guards/auth-guard';
+import { preferenceGuard } from './guards/preference-guard';
 
 export const routes: Routes = [
     { path: 'welcome', component: Welcome, title : 'Accueil' },
     { path: '', redirectTo: 'welcome', pathMatch: 'full'},
-    { path: 'textinterpolation', component: TextInterpolation, title : 'Text-Interpolation'},
+    { path: 'textinterpolation', component: TextInterpolation, title : 'Text-Interpolation', canActivate : [preferenceGuard]},
     { path: 'bindings', component: Bindings, title : 'Bindings'},
     { path: 'exosbindings', component: ExosBindings, title : 'Exos-Bindings'},
     { path: 'signals', component: Signals, title : 'Signaux'},
@@ -47,5 +52,8 @@ export const routes: Routes = [
     { path: 'output', component: BureauVoteListe, title : 'Output'},
     { path: 'exosio', component: ExosIO, title : 'Exos-IO'},
     { path: 'pipes', component: Pipes, title : 'Pipes'},
+    { path: 'addproduct', component: ProductReactiveForm, title : 'Reactive Form', canActivate: [authGuard]},
+    { path: 'products', component: ProductTable, title : 'Products', canActivate: [authGuard]},
+    { path: 'login', component: Login},
     { path: '**', component: NotFound},
 ];

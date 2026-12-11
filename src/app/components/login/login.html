@@ -1,0 +1,83 @@
+<div>
+
+    <h3>Connexion</h3>
+
+    <!--
+        Avec les Signal Forms on utilise un <form> HTML STANDARD : on écoute
+        l'événement DOM natif (submit), et on n'utilise NI ngSubmit NI [formGroup].
+
+        Pourquoi $event.preventDefault() est-il nécessaire ici ?
+        - Par défaut, soumettre un <form> (clic sur type="submit" ou touche Entrée)
+          déclenche le comportement natif du navigateur : RECHARGER la page.
+          Cela réinitialiserait tout l'état (signals, formulaire) et empêcherait
+          onSubmit() de faire son travail dans une logique SPA.
+        - $event.preventDefault() ANNULE ce rechargement automatique.
+
+        Différence clé avec les Reactive/Template-driven Forms :
+        - (ngSubmit) est une directive Angular qui appelle preventDefault() POUR NOUS.
+        - Ici, avec l'événement natif (submit), aucune directive ne l'intercepte :
+          c'est donc à NOUS de l'appeler manuellement.
+
+        Astuce : on garde (submit) plutôt qu'un (click) sur le bouton, car cela
+        conserve la soumission au clavier (touche Entrée) → plus accessible.
+    -->
+    <form (submit)="$event.preventDefault(); seConnecter()" novalidate class="my-form">
+
+        <!--
+            @let crée une variable locale au template.
+            On APPELLE le champ comme une fonction « produitForm.name() » pour
+            obtenir son état réactif (errors, touched, ...).
+        -->
+        @let usernameField = loginForm.username();
+        @let passwordField = loginForm.password();
+
+        <mat-form-field>
+            <mat-label>
+                Identifiant de connexion
+            </mat-label>
+            <!-- [formField] relie l'<input> a u champ « name » du formulaire signal. -->
+            <input matInput [formField]="loginForm.username" placeholder="Entrez votre identifiant ici">
+            @if (usernameField.touched()) {
+            @for (erreur of usernameField.errors(); track erreur.kind) {
+            <mat-error>{{ erreur.message }}</mat-error>
+            }
+            }
+        </mat-form-field>
+
+        <mat-form-field>
+            <mat-label>
+                Password
+            </mat-label>
+            <input matInput [formField]="loginForm.password"  [type]="hide() ? 'password' : 'text'" >
+            <button
+                matIconButton
+                matSuffix
+                (click)="clickEvent($event)"
+                [attr.aria-label]="'Hide password'"
+                [attr.aria-pressed]="hide()"
+            >
+                <mat-icon>{{hide() ? 'visibility_off' : 'visibility'}}</mat-icon>
+            </button>
+            @if (passwordField.touched()) {
+                @for (erreur of passwordField.errors(); track erreur.kind) 
+                {
+                    <mat-error>{{ erreur.message }}</mat-error>
+                }
+            }
+        </mat-form-field>
+
+ 
+        <!-- Erreurs du formulaire ENTIER : ici, « Identifiants invalides »,
+             renvoyée par l'action de soumission après une réponse 401 du serveur. -->
+        @for (erreur of loginForm().errors(); track erreur.kind) {
+            <mat-error>{{ erreur.message }}</mat-error>
+        }
+        @if (erreurServeur()) {
+            <mat-error>{{ erreurServeur() }}</mat-error>
+        }
+
+        <button mat-raised-button type="submit">Se connecter</button>
+
+    </form>
+
+</div>

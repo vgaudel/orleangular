@@ -1,0 +1,94 @@
+<div class="exo">
+
+    <h2>Ajouter un produit</h2>
+
+    <form class="my-form" [formGroup]="form" (ngSubmit)="onSubmit()">
+        @let nameFC = form.get('name');
+        @let descriptionFC = form.get('description');
+        @let priceFC = form.get('price');
+        @let categoryFC = form.get('category');
+        @let stockFC = form.get('stock');
+
+        <mat-form-field>
+            <mat-label>Nom du produit</mat-label>
+            <input matInput placeholder="Entrez le nom ici" formControlName="name">
+            @if(nameFC?.hasError('required')){
+            <mat-error>Le nom du produit est requis</mat-error>
+            }@else if (nameFC?.hasError('minlength')){
+            <mat-error>
+                Nom de {{nameFC?.getError('minlength').requiredLength}} caractère minimum.
+                Actuellement {{nameFC?.getError('minlength').actualLength}} caractère(s).
+            </mat-error>
+            }
+        </mat-form-field>
+
+        <mat-form-field>
+            <mat-label>Description du produit</mat-label>
+            <input matInput placeholder="Ex. Pack d'outils..." formControlName="description">
+            @if(descriptionFC?.hasError('required')){
+            <mat-error>La description du produit est requise</mat-error>
+            }@else if (descriptionFC?.hasError('minlength')){
+            <mat-error>
+                Description de {{descriptionFC?.getError('minlength').requiredLength}} caractère minimum.
+                Actuellement {{descriptionFC?.getError('minlength').actualLength}} caractère(s).
+            </mat-error>
+            }@else if (descriptionFC?.hasError('maxlength')){
+            <mat-error>
+                Description de {{descriptionFC?.getError('maxlength').requiredLength}} caractère minimum.
+                Actuellement {{descriptionFC?.getError('maxlength').actualLength}} caractère(s).
+            </mat-error>
+            }
+        </mat-form-field>
+
+        @if(form.hasError('champsIdentiques')){
+            <mat-error>
+                Le nom et la description du produit doivent être différents.
+            </mat-error>
+        }
+
+        <mat-form-field>
+            <mat-label>Prix</mat-label>
+            <span matTextPrefix>€ &nbsp;</span>
+            <input matInput type="number" step="0.01" formControlName="price" class="price-right-align">
+            @if(priceFC?.hasError('required')){
+            <mat-error>Le prix du produit est obligatoire</mat-error>
+            }@else if (priceFC?.hasError('min')) {
+            <mat-error>Le prix doit être un nombre positif</mat-error>
+            }
+        </mat-form-field>
+
+        <mat-form-field>
+            <mat-label> 
+                <mat-icon>category</mat-icon> 
+                Catégorie
+            </mat-label>
+
+            <mat-select formControlName="category">
+                <mat-option>-- Aucune --</mat-option>
+                @for (categoryItem of categories$ | async; track categoryItem) {
+                    <mat-option [value]='categoryItem'>{{categoryItem | titlecase}}</mat-option>
+                }
+            </mat-select>
+            @if(categoryFC?.hasError('required')){
+                <mat-error>La catégorie du produit est obligatoire</mat-error>
+            }
+        </mat-form-field>
+
+        <mat-form-field>
+            <mat-label>Stock</mat-label>
+
+            <mat-icon matIconPrefix>
+                inventory_2
+            </mat-icon>
+            <input matInput type="number" step="1" formControlName="stock" class="price-right-align">
+            @if(stockFC?.hasError('required')){
+            <mat-error>Le stock disponible est obligatoire</mat-error>
+            }@else if (stockFC?.hasError('min')) {
+            <mat-error>Le stock doit être un nombre positif</mat-error>
+            }
+        </mat-form-field>
+
+        <button matButton="filled" type="submit">Enregistrer</button>
+        <button matButton="outlined">Réinitialiser</button>
+    </form>
+</div>
